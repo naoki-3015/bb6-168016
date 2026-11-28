@@ -947,18 +947,43 @@ j >= 2439552176 in TOP18 parameters only, where the
 nineteenth descent is a new cascade with
 different constants (`ESC_ERA_LAW_64`,
 `ESC_ITER_BIG8_64`).
+That nineteenth descent is now mechanised too
+(Phase 65): a 17-step CASCADE65 at an arbitrary
+carried tail — the same label sequence as
+CASCADE63 — landing on the TOP19 state
+`HB [739869489; 373205295; 9823275; 5805225;
+994087; 525874; 62734; 13141; 6734; 532; 64; 5]
+3482565561 1 4879104351`
+(the frame shrank to twelve blocks), which closes
+at r19 = 2, 4, 6 and throughout band 19
+(r19 <= 9758208706, the pair grinding cleanly by
+CLEANG_even at counter 4879104350) (`Grind33.v` +
+`Grind33a.v` + `Grind33ab.v` + `Grind33c1-c15.v` +
+`Grind33e1-e20.v` + `Grind33g1-g2.v` +
+`Grind33h.v` + `Grind33j.v` + `Grind33l-p.v` +
+`Grind33m1-m3.v` +
+`Grind33rep.v` + `Grind33s.v`). The result:
+TAIL2_END19 is **proved for
+2439552176 <= j <= 7318656528**, and for j >= 7318656529
+the era law / loop iterations are discharged
+modulo the strictly smaller statement
+**TAIL2_END20** — the totality of the one
+pair (2j, 2) at the one fixed TOP19 state,
+j >= 4879104354 in TOP19 parameters only, where the
+twentieth descent is a new cascade with
+different constants (`ESC_ERA_LAW_65`,
+`ESC_ITER_BIG8_65`).
 **Not yet claimed:** a complete
 mechanised proof — the S/S′ inductions, the dip clause of G′, the
 ESC entries at R ≥ 1278 (the ESC-era law is proved
 through R ≤ 1276 unconditionally, and for every
 even R ≥ 1278 modulo the single statement
-TAIL2_END19 — the totality of one pair (2j, 2)
-at the one fixed TOP18 state
-`HB [335853941; 68161605; 37351354; 9823275;
-5805225; 994087; 525874; 62734; 13141; 6734; 532;
-64; 5]
-1714721272 1 2439552173`, j ≥ 2439552176 in TOP18
-parameters (j ≥ 3650849297 in TOP17 parameters) —
+TAIL2_END20 — the totality of one pair (2j, 2)
+at the one fixed TOP19 state
+`HB [739869489; 373205295; 9823275; 5805225;
+994087; 525874; 62734; 13141; 6734; 532; 64; 5]
+3482565561 1 4879104351`, j ≥ 4879104354 in TOP19
+parameters (j ≥ 7318656529 in TOP18 parameters) —
 via the tail at the era slice and the descent in
 Grind14.v, which proves the previous core
 TAIL2_BIG for vM ≤ 5365, the END re-descent
