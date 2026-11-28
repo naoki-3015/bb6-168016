@@ -4232,6 +4232,220 @@ arithmetic compiles in seconds per file; the
 only slow files are the legacy-weight segment
 closures and Loop.v itself.
 
+**Phase 64 (2026-11-29): the TOP17 state's eighteenth
+descent mechanised as a fixed parse; TAIL2_END18
+proved for 1191297122 ≤ j ≤ 3650849296 and reduced to
+the TOP18-state core TAIL2_END19.** Phase 63 left
+the core TAIL2_END18 — the TOP17 totality at
+r17 = 2j, j ≥ 1191297122, where the GRIND18 pair
+(r17 − 6, 2) at counter 1191297118 exceeds the
+`CLEANG_even` floor r17 ≤ 2382594242 and the rounds
+take the DIPDESC boundary an eighteenth time. Phase 64
+traces that eighteenth descent in the new harness
+`rocq/hsim64.py` (the RLE stepper first validated
+by exact reproduction of the Phase 63 classified
+chains, 25 steps at β = 2 and β = 3, of the Phase 62
+chains, 758 steps at each β, and of the Phase
+59/60/61 chains — 6418 steps in total,
+0 mismatches; the classified chains at
+(1191297122, 2) and (1191297122, 3) are 3089 steps each
+to the era landing and identical modulo the β tail
+over steps 1..3087 (the front plus all 3081 cascade
+steps; the two closing steps are β-dependent by
+design — TRANS2_1 then pop12 (β − 1)) — the parse is
+(j, β)-uniform; the
+TOP18 finals asserted verbatim at eight (j18, β)
+points including the band edge j18 = 2439552175,
+A = 4879104350 — seven walked primitively, the
+band edge at classify granularity (see the fix-up
+note); the nineteenth fence — the GRIND19 state
+and the DIPGRIND (2439552172, r18 − 4879104350)
+landing — asserted at j18 = 2439552176 /
+2439552177 / 3200000000 at classify granularity;
+a primitive-step audit. NO span-sliced walk queues
+were built this phase (the Phase 56/57/58 queues'
+remainders are still open; the assembled evidence
+is in `build-logs-64/hsim64-parts-summary.txt`. The
+mechanisation below does not depend on those
+queues: every CASCADE64 step statement was fixed
+by the chains at β = 2 and β = 3 before generation,
+and the files are kernel-verified) and finds the
+eighteenth descent is again a **fixed parse,
+uniform in (j, β)** — a **long** one this time
+(against CASCADE63's exceptional 17 steps; back to
+the CASCADE56/58/59/60/61/62 pattern of long parses):
+
+- **TOP64_TO_TOP18**: TOP17's front (TUP +
+  `hGRIND_even` 595648557 + TUP2_1 + TDN + TUP —
+  the Phase 63 front verbatim, reusing Grind31h's
+  `S63h0` / `S63g1` / `S63g2`, Grind31a's
+  `NUM63h` / `NUM63b` / `NUM63i'` and Grind31ab's
+  `NUM63a`) reaches GRIND18, and **DIPGRIND
+  (1191297118, 2(j − 1191297121))** lands on the DIP18
+  spine
+  `HC [842094153; 130856035; 65515088; 349423;
+  101323; 57668; 5526; 626; 189; 112; 33; 19; 0]
+  0 3 2 ((1, 2)^1191297118 ++ W)`,
+  W = ((2(j − 1191297121), 2) :: (1, 1) ::
+  (1, 2)^(β − 1)).
+- **CASCADE64** (a fixed parse of **3081 steps**;
+  every frame and counter a literal; stated for an
+  **arbitrary tail w**): 694 TUP, 443 TDN, 398 pop12,
+  305 DIPGRIND, 237 TUP2_1, 200 hGRIND_even,
+  174 PUSH, 138 PX2A, 111 POP, 81 TRANS2_1,
+  68 PUSHX, 59 CLEANG_even, 45 CLEANG_odd, 37 PX2B0,
+  36 PX2Bgen, 27 PX2A0, 17 hGRIND, 11 TRANS2_2;
+  the frame **grew to 13 blocks**
+  (after Phase 59's 11 → 9 shrink, Phase 60's
+  9 → 9 standstill, Phase 61's 9 → 13 growth,
+  Phase 62's 13 → 13 standstill and Phase 63's
+  13 → 12 shrink) —
+  landing at the **TOP18 state**
+  `HB [335853941; 68161605; 37351354; 9823275;
+  5805225; 994087; 525874; 62734; 13141; 6734; 532;
+  64; 5]
+  1714721272 1 2439552173 W`.
+- **TOP18 closes by the size of r18 = 2(j −
+  1191297121)**: r18 = 2 (**TOP64_2**: TRANS2_1 +
+  CASCADE_POPFIN, A = 2439552173 + β); r18 = 4
+  (**TOP64_4**: TUP + `hGRIND_even` 1219776084 +
+  TRANS2_2 + CASCADE_POPFIN, A = β + 2); r18 = 6
+  (**TOP64_6**: TUP + `hGRIND_even` 1219776084 +
+  TUP2_1 + TDN + TRANS2_1 + CASCADE_POPFIN,
+  A = β + 4); and band 18, 8 ≤ r18 ≤ 4879104350
+  (**TOP64_BAND**, r18 = 2j18, 4 ≤ j18 ≤
+  (2439552173 + 2): TUP + `hGRIND_even` 1219776084 +
+  TUP2_1 + TDN + TUP
+  onto GRIND19, then `CLEANG_even` at counter
+  2439552172 — the floor (r18 − 8)/2 + 1 ≤ 2439552172
+  is exactly r18 ≤ 4879104350 — then TRANS2_1 +
+  CASCADE_POPFIN, A = r18 + β − 2).
+- **The nineteenth fence**: at r18 ≥ 4879104352
+  (j18 ≥ 2439552176; TOP17 parameter j ≥ 3650849297)
+  the pair (r18 − 6, 2) at counter 2439552172 again
+  exceeds the floor and the rounds take the
+  DIPDESC boundary a nineteenth time; hsim64.py
+  asserts the GRIND19 state and the nineteenth
+  DIPGRIND landing there. The nineteenth descent
+  is again expected to be a new cascade with
+  different constants — the bands remain finite
+  parses, not a cycle induction (the Phase 38
+  strategic verdict, holding).
+
+It is smaller than TAIL2_END18 on every axis: one
+pair at one fixed TOP18 state (one full cycle below
+the TOP17 state), and only the range j ≥ 3650849297 in
+TOP17 parameters — the whole range
+1191297122 ≤ j ≤ 3650849296 is proved. The core's range
+shrank from [1191297122, ∞) to [3650849297, ∞); the band
+width grew again (1191297121 → 2439552175).
+Stated plainly: **TAIL2_END18 does NOT fall outright
+in Phase 64 — it is PROVED for
+1191297122 ≤ j ≤ 3650849296 and reduced, above that, to
+TAIL2_END19**: via **`TAIL2_END18_of64`** and
+**`ESC_ERA_LAW_64`**, and Loop.v Part 4y's
+**`ESC_ITER_BIG8_64` / `ESC_ITER_BIG8_64_step`**,
+**H_LOOP's ESC side now rests on TAIL2_END19
+alone**. The reduction chain CASCADE_LANDING →
+CASCADE_STAGE4_BIG → CASCADE_STAGE4_TAIL →
+TAIL2_BIG → TAIL2_END → TAIL2_END2 → TAIL2_END3 →
+TAIL2_END4 → TAIL2_END5 → TAIL2_END6 → TAIL2_END7
+→ TAIL2_END8 → TAIL2_END9 → TAIL2_END10 →
+TAIL2_END11 → TAIL2_END12 → TAIL2_END13 →
+TAIL2_END14 → TAIL2_END15 → TAIL2_END16 → TAIL2_END17
+→ TAIL2_END18 → TAIL2_END19
+is fully mechanised. No F-21: every Phase 64
+closing statement was machine-tested before
+mechanisation, and the fence statements (and the
+band edge) were machine-tested at classify
+granularity (see the fix-up note).
+
+**Mechanised (new files Grind32.v, Grind32a.v,
+Grind32ab.v, Grind32c1–c15.v, Grind32e1–e58.v,
+Grind32g1–g55.v, Grind32h.v, Grind32j.v, Grind32l.v,
+Grind32m.v, Grind32m1–m6.v, Grind32n.v,
+Grind32o.v, Grind32p.v, Grind32rep.v, Grind32s.v —
+146 files; Loop.v 2381 lines).**
+`CASCADE64` (as the composition of the 100
+consecutive sub-lemmas `CASCADE64a`–`CASCADE64cv`),
+`TOP64_TO_TOP18`, `TOP64_2`, `TOP64_4`, `TOP64_6`,
+`TOP64_BAND`, the Definition `TAIL2_END19`,
+`TAIL2_END18_of64`, `ESC_ERA_LAW_64`; Loop.v
+Part 4y adds `ESC_ITER_BIG8_64` /
+`ESC_ITER_BIG8_64_step`.
+Full clean rebuild of all **426**
+files passes (fresh copy `rebuild64/`; every file's
+accepted build is untuned; all 426 .vo
+byte-identical to the working tree); the Phase 64 files' own 7
+audits
+and Loop.v's 61 audits report "Closed under the
+global context" (343 closed audits across
+all 426 build logs, no Axioms sections); no
+Admitted / Axiom / Parameter in the 93,019 lines
+of .v sources. The checkpointed phase10
+background run was not disturbed (read-only
+checks only; its checkpoint/log timestamps
+remain 2026-11-24), and neither were the Phase 56
+slice queues; the Phase 58 queues were stopped
+by hand for the Phase 64 compiles and the clean
+rebuild — and relaunched after the rebuild
+completed (driver log `phase58-work/queues-driver.log`; the
+queues' checkpoints persist on disk, the same
+stop-for-compiles pattern Phases 58-63 used).
+
+**Phase 64 fix-up note.** The Phase 63 lessons
+were applied from the start — CASCADE64 split
+into 100 sub-lemmas, the numeral identities
+factored into `NUM64X*`, the repeat-list
+identities as `REP64`, the factored S-forms and
+closed side goals through pre-proved lemmas
+(`S64f1`–`f3` / `S64a1` / `S64g1` / `S64g2` /
+`S64h0`), the TOP18 front reusing Grind31h's
+`S63h0` / `S63g1` / `S63g2`, Grind31a's
+`NUM63h` / `NUM63b` / `NUM63i'` and Grind31ab's
+`NUM63a` verbatim, and the **Horner route**
+throughout for the `Grind32c*` div/mod
+certificates, the `NUM64X` identities, the `S64r`
+singletons, the `P64` premises and the segment
+files' `closearith` (the P-lemma `Nat.leb_le` +
+`vm_compute` route of Phases 56–62 OOM-kills at
+this phase's ~2.4 × 10^9 premise scale, as Phase
+63 established at 1.3 × 10^8); `TOP64_BAND`'s bound is
+stated as `j ≤ (2439552173 + 2)`, not the folded
+numeral, keeping kernel conversions syntactic.
+The phase's own walls were again memory, in the
+same two places as Phases 61–63. First, the band
+edge: the primitive walker from `TOP18(2439552175, 2)`
+materialises the `SP(2439552172)` run as a
+~2.4G-pair tuple list and OOM-kills in this cell;
+the band-edge final was therefore verified at
+classify granularity with the validated RLE
+stepper — the walk TUP, `hGRIND_even` 1219776084,
+TUP2_1, TDN, TUP, `CLEANG_even` 2439552171,
+TRANS2_1, pop12 lands exactly on
+`HB [2439552173; 1714721272; TOP18F] 4879104350 1 5 []`
+— the same carry-over argument as the fence
+(every classify step is a proved segment, so
+occurrence carries over). The fence was verified
+at classify granularity as in Phases 61–63; its
+third test point is 3200000000, chosen outside
+this phase's band (j18 ≤ 2439552175). One
+arithmetic non-event: `NUM64a`'s summand
+decomposition has **no carry** (2 · 282196 + 4 =
+564396, exactly `(SH18 − 1) mod 2^20`), so the
+recombination finishes via the small identity
+`E64a2` (1163 + 1163 = 2326) instead of `R64a2`,
+as in Phases 62/63. One generation slip, caught
+by the compiler before the rebuild: the first
+generated `Grind32p.v` referenced the front lemma
+under its Phase 63 name (`TOP64_TO_TOP17` for
+`TOP64_TO_TOP18`); the generator
+(write_tail64c.py) was fixed and the file
+regenerated — no statement was affected. With
+these, the whole Phase 64 arithmetic compiles in
+seconds per file; the only slow files are the
+legacy-weight segment closures and Loop.v itself.
+
 ## Toolchain
 
 - **Coq 8.18.0** (the proof assistant, pre-Rocq rename; compiled with OCaml
