@@ -157,7 +157,7 @@ Require Import TM Configs Finite Sections Mirror TokenPass DiagPass
                Grind28n
                Grind28o
                Grind28p Grind29p Grind30p Grind31p Grind32p Grind33p Grind34p
-  Grind35p.
+  Grind35p Grind36p.
 
 (* ----------------------------------------------------------------- *)
 (* Part 0: run-totality infrastructure.                              *)
@@ -2389,6 +2389,69 @@ Lemma ESC_ITER_BIG8_67_step : TAIL2_END22 ->
 Proof.
   intros Hend M beta HM Hb.
   destruct (ESC_ITER_BIG8_67 Hend M beta HM Hb) as [P' [t [c [Hr [Hs Ht]]]]].
+  unfold loop_step.
+  exists P', (2 * beta + 4), t, c.
+  split; [exact Ht |]. split; [exact Hr |]. split; [exact Hs | lia].
+Qed.
+
+(* ============================================================ *)
+(* Part 4ac (Phase 68): the same discharge modulo the strictly  *)
+(* smaller core TAIL2_END23 (Grind36p.v).  Phase 68             *)
+(* characterised the twenty-second re-descent of the TOP21      *)
+(* state (rocq/hsim68.py): TOP21's front + GRIND22 + DIPGRIND   *)
+(* (23522070578, 2(j - 23522070581)) lands on the DIP22 spine,   *)
+(* from which a FIXED 3558-step parse CASCADE68 (arbitrary      *)
+(* tail) regrows the stack onto the TOP22 state                 *)
+(* HB [4658305774; 799795985; 506611408; 65147335; 18363891; 10856905; 1852879; 1143805; 224399; 127988; 12326; 1234; 407; 257; 35; 20; 0] 31124249834 1 52629703875 *)
+(* ((r22, 2) :: (1, 1) :: (1, 2)^(beta - 1)),                   *)
+(* r22 = 2(j - 23522070581).  The TOP22 frame GREW by four      *)
+(* blocks against TOP21 (17 blocks against 13).  TOP22 closes   *)
+(* for r22 = 2, 4, 6 outright and for 8 <= r22 <= 105259407754  *)
+(* by CLEANG_even at counter 52629703874, so TAIL2_END22 is     *)
+(* proved for 23522070582 <= j <= 76151774458 (TOP21            *)
+(* parameters).  For r22 >= 105259407756 the GRIND23 pair       *)
+(* takes the DIPDESC boundary a twenty-third time and the walk  *)
+(* descends through a TWENTY-THIRD cascade (new constants       *)
+(* again, not a periodic cycle); the residual is TAIL2_END23:   *)
+(* the TOP22 totality at r22 = 2j, j >= 52629703878 (TOP22       *)
+(* parameters).  Via TAIL2_END22_of68 + ESC_ERA_LAW_68 the      *)
+(* ESC instances at every even R >= 1278 now rest on            *)
+(* TAIL2_END23 alone.                                           *)
+(* ============================================================ *)
+
+Lemma ESC_ITER_BIG8_68 : TAIL2_END23 ->
+  forall M beta, 616 <= M -> 4 <= beta ->
+  exists P' t c, run t (entry_sec (false :: repeat true (2 * M + 52)) beta) = Some c
+    /\ cfg_sim c (entry_sec P' (2 * beta + 4))
+    /\ 1 <= t.
+Proof.
+  intros Hend M beta HM Hb.
+  destruct (PASS (false :: repeat true (2 * M + 52)) (beta - 2) ltac:(lia))
+    as [c1 [Hr1 Hs1]].
+  rewrite (esc_bridge (2 * M + 52) (beta - 2)) in Hs1.
+  destruct (ESC_ERA_LAW_68 Hend M beta HM ltac:(lia))
+    as [n2 [c2 [pb [a [Hr2 [Hs2 Ha]]]]]].
+  destruct (run_trans_sim _ _ _ _ _ _ Hr1 Hs1 Hr2) as [c2' [Hr HsT]].
+  assert (Hs : cfg_sim c2' (rcsec (false :: repeat true (S a) ++ enc pb)
+                                  (2 * beta + 2) [(1, 2)]))
+    by (eapply cfg_sim_trans; eassumption).
+  assert (Hfin : rcsec (false :: repeat true (S a) ++ enc pb)
+                       (2 * beta + 2) [(1, 2)]
+                 = entry_sec (false :: repeat true (S a) ++ enc pb)
+                             (2 * beta + 4)).
+  { unfold entry_sec.
+    replace (2 * beta + 4 - 2) with (2 * beta + 2) by lia.
+    reflexivity. }
+  rewrite Hfin in Hs.
+  exists (false :: repeat true (S a) ++ enc pb).
+  eexists. exists c2'. split; [exact Hr |]. split; [exact Hs | lia].
+Qed.
+Lemma ESC_ITER_BIG8_68_step : TAIL2_END23 ->
+  forall M beta, 616 <= M -> 4 <= beta ->
+  loop_step (false :: repeat true (2 * M + 52)) beta.
+Proof.
+  intros Hend M beta HM Hb.
+  destruct (ESC_ITER_BIG8_68 Hend M beta HM Hb) as [P' [t [c [Hr [Hs Ht]]]]].
   unfold loop_step.
   exists P', (2 * beta + 4), t, c.
   split; [exact Ht |]. split; [exact Hr |]. split; [exact Hs | lia].
