@@ -4699,6 +4699,231 @@ Phase 65 arithmetic compiles in seconds per file;
 the only slow files are the legacy-weight segment
 closures and Loop.v itself.
 
+**Phase 66 (2026-11-29): the TOP19 state's twentieth
+descent mechanised as a fixed parse; TAIL2_END20
+proved for 4879104354 ≤ j ≤ 16640139642 and reduced to
+the TOP20-state core TAIL2_END21.** Phase 65 left
+the core TAIL2_END20 — the TOP19 totality at
+r19 = 2j, j ≥ 4879104354, where the GRIND20 pair
+(r19 − 6, 2) at counter 4879104350 exceeds the
+`CLEANG_even` floor r19 ≤ 9758208706 and the rounds
+take the DIPDESC boundary a twentieth time. Phase 66
+traces that twentieth descent in the new harness
+`rocq/hsim66.py` (the RLE stepper first validated
+by exact reproduction of the Phase 65 chains,
+25 steps at β = 2 and β = 3, of the Phase 64
+chains, 3089 steps at each β, of the Phase 63
+chains, 25 steps at each β, of the Phase 62
+chains, 758 steps at each β, and of the
+Phase 59/60/61 chains — 12646 steps in total,
+0 mismatches; the classified chains at
+(4879104354, 2) and (4879104354, 3) are 2547 steps each
+to the era landing and identical modulo the β tail
+over steps 1..2545 (the front plus all 2539 cascade
+steps; the two closing steps are β-dependent by
+design — TRANS2_1 then pop12 (β − 1)) — the parse is
+(j, β)-uniform; the
+TOP20 finals asserted verbatim at eight (j20, β)
+points including the band edge j20 = 11761035289,
+A = 23522070578 — seven walked primitively, the
+band edge at classify granularity (see the fix-up
+note); the twenty-first fence — the GRIND21 state
+and the DIPGRIND (11761035286, r20 − 23522070578)
+landing — asserted at j20 = 11761035290 /
+11761035291 / 16000000000 at classify granularity;
+a primitive-step audit. NO span-sliced walk queues
+were built this phase (the Phase 56/57/58 queues'
+remainders are still open; the assembled evidence
+is in `build-logs-66/hsim66-parts-summary.txt`. The
+mechanisation below does not depend on those
+queues: every CASCADE66 step statement was fixed
+by the chains at β = 2 and β = 3 before generation,
+and the files are kernel-verified) and finds the
+twentieth descent is again a **fixed parse,
+uniform in (j, β)** — a **long** one this time
+(2539 steps, against CASCADE65's 17; cf.
+CASCADE64's 3081):
+
+- **TOP66_TO_TOP20**: TOP19's front (TUP +
+  `hGRIND_even` 2439552173 + TUP2_1 + TDN + TUP —
+  the Phase 65 front verbatim, reusing Grind33h's
+  `S65h0` / `S65g1` / `S65g2`, Grind33a's
+  `NUM65h` / `NUM65b` / `NUM65i'` and Grind33ab's
+  `NUM65a`, plus the new `S66a1` and `S66f1`–`f3`)
+  reaches GRIND20, and **DIPGRIND
+  (4879104350, 2(j − 4879104353))** lands on the DIP20
+  spine
+  `HC [3482565561; 739869489; 373205295; 9823275;
+  5805225; 994087; 525874; 62734; 13141; 6734; 532;
+  64; 5]
+  0 3 2 ((1, 2)^4879104350 ++ W)`,
+  W = ((2(j − 4879104353), 2) :: (1, 1) ::
+  (1, 2)^(β − 1)).
+- **CASCADE66** (a fixed parse of **2539 steps**;
+  every frame and counter a literal; stated for an
+  **arbitrary tail w**): dominated by sTUP (572),
+  TDN (372), DIPGRIND (252), TUP2_1 (202),
+  `hGRIND_even` (159), PUSH (142), PX2A (102),
+  POP (100) and pop12 (~290 in many sizes), with
+  PUSHX (59), TRANS2_1 (57), CLEANG_odd (42),
+  CLEANG_even (41), PX2Bgen (35), PX2B0 (34),
+  PX2A0 (22) and hGRIND (10) making up the rest;
+  the frame **grew to 16 blocks** (after Phase 59's
+  11 → 9 shrink, Phase 60's 9 → 9 standstill,
+  Phase 61's 9 → 13 growth, Phase 62's 13 → 13
+  standstill, Phase 63's 13 → 12 shrink,
+  Phase 64's 12 → 13 growth and Phase 65's
+  13 → 12 shrink) — landing at the **TOP20 state**
+  `HB [842830717; 63025383; 11807027; 7507436;
+  852443; 349099; 218947; 24705; 16550; 2582; 921;
+  608; 83; 33; 19; 0]
+  6562513644 1 11761035287 W` (note the trailing
+  0 block).
+- **TOP20 closes by the size of r20 = 2(j −
+  4879104353)**: r20 = 2 (**TOP66_2**: TRANS2_1 +
+  CASCADE_POPFIN, A = 11761035287 + β); r20 = 4
+  (**TOP66_4**: TUP + `hGRIND_even` 5880517641 +
+  TRANS2_2 + CASCADE_POPFIN, A = β + 2); r20 = 6
+  (**TOP66_6**: TUP + `hGRIND_even` 5880517641 +
+  TUP2_1 + TDN + TRANS2_1 + CASCADE_POPFIN,
+  A = β + 4); and band 20, 8 ≤ r20 ≤ 23522070578
+  (**TOP66_BAND**, r20 = 2j20, 4 ≤ j20 ≤
+  (11761035287 + 2): TUP + `hGRIND_even` 5880517641 +
+  TUP2_1 + TDN + TUP
+  onto GRIND21, then `CLEANG_even` at counter
+  11761035286 — the floor (r20 − 8)/2 + 1 ≤ 11761035286
+  is exactly r20 ≤ 23522070578 — then TRANS2_1 +
+  CASCADE_POPFIN, A = r20 + β − 2).
+- **The twenty-first fence**: at r20 ≥ 23522070580
+  (j20 ≥ 11761035290; TOP19 parameter j ≥ 16640139643)
+  the pair (r20 − 6, 2) at counter 11761035286 again
+  exceeds the floor and the rounds take the
+  DIPDESC boundary a twenty-first time; hsim66.py
+  asserts the GRIND21 state and the twenty-first
+  DIPGRIND landing there. The twenty-first descent
+  is again expected to be a new cascade with
+  different constants — the bands remain finite
+  parses, not a cycle induction (the Phase 38
+  strategic verdict, holding).
+
+It is smaller than TAIL2_END20 on every axis: one
+pair at one fixed TOP20 state (one full cycle below
+the TOP19 state), and only the range j ≥ 16640139643 in
+TOP19 parameters — the whole range
+4879104354 ≤ j ≤ 16640139642 is proved. The core's range
+shrank from [4879104354, ∞) to [16640139643, ∞); the band
+width grew again (4879104353 → 11761035289).
+Stated plainly: **TAIL2_END20 does NOT fall outright
+in Phase 66 — it is PROVED for
+4879104354 ≤ j ≤ 16640139642 and reduced, above that, to
+TAIL2_END21**: via **`TAIL2_END20_of66`** and
+**`ESC_ERA_LAW_66`**, and Loop.v Part 4aa's
+**`ESC_ITER_BIG8_66` / `ESC_ITER_BIG8_66_step`**,
+**H_LOOP's ESC side now rests on TAIL2_END21
+alone**. The reduction chain CASCADE_LANDING →
+CASCADE_STAGE4_BIG → CASCADE_STAGE4_TAIL →
+TAIL2_BIG → TAIL2_END → TAIL2_END2 → TAIL2_END3 →
+TAIL2_END4 → TAIL2_END5 → TAIL2_END6 → TAIL2_END7
+→ TAIL2_END8 → TAIL2_END9 → TAIL2_END10 →
+TAIL2_END11 → TAIL2_END12 → TAIL2_END13 →
+TAIL2_END14 → TAIL2_END15 → TAIL2_END16 → TAIL2_END17
+→ TAIL2_END18 → TAIL2_END19 → TAIL2_END20 → TAIL2_END21
+is fully mechanised. No F-22: every Phase 66
+closing statement was machine-tested before
+mechanisation, and the fence statements (and the
+band edge) were machine-tested at classify
+granularity (see the fix-up note).
+
+**Mechanised (new files Grind34.v, Grind34a.v,
+Grind34ab.v, Grind34c1–c15.v, Grind34e1–e42.v,
+Grind34g1–g51.v, Grind34h.v, Grind34j.v, Grind34l.v,
+Grind34m.v, Grind34m1–m6.v, Grind34n.v,
+Grind34o.v, Grind34p.v, Grind34rep.v, Grind34s.v —
+126 files; Loop.v 2512 lines).**
+`CASCADE66` (as the composition of the 88
+sub-lemmas `CASCADE66a`–`CASCADE66cj`),
+`TOP66_TO_TOP20`, `TOP66_2`, `TOP66_4`, `TOP66_6`,
+`TOP66_BAND`, the Definition `TAIL2_END21`,
+`TAIL2_END20_of66`, `ESC_ERA_LAW_66`; Loop.v
+Part 4aa adds `ESC_ITER_BIG8_66` /
+`ESC_ITER_BIG8_66_step`.
+Full clean rebuild of all **604**
+files passes (fresh copy `rebuild66/`; every file's
+accepted build is untuned; all 604 .vo
+byte-identical to the working tree); the Phase 66 files' own 7
+audits
+and Loop.v's 61 audits report "Closed under the
+global context" (357 closed audits across
+all 604 build logs, no Axioms sections); no
+Admitted / Axiom / Parameter in the 115,339 lines
+of .v sources. The checkpointed phase10
+background run was not disturbed (read-only
+checks only; its checkpoint/log timestamps
+remain 2026-11-24), and neither were the Phase 56
+slice queues; the Phase 58 queues were stopped
+by hand for the Phase 66 compiles and the clean
+rebuild — and relaunched after the rebuild
+completed (driver log `phase58-work/queues-driver.log`; the
+queues' checkpoints persist on disk, the same
+stop-for-compiles pattern Phases 58-65 used).
+
+**Phase 66 fix-up note.** The Phase 65 lessons
+were applied from the start — CASCADE66 split
+into 88 sub-lemmas, the numeral identities
+factored into `NUM66X*`, the repeat-list
+identities as `REP66`, the factored S-forms and
+closed side goals through pre-proved lemmas
+(`S66f1`–`f3` / `S66a1` / `S66g1` / `S66g2` /
+`S66h0`), the TOP20 front reusing Grind33h's
+`S65h0` / `S65g1` / `S65g2`, Grind33a's
+`NUM65h` / `NUM65b` / `NUM65i'` and Grind33ab's
+`NUM65a` verbatim, every S-identity stated in
+**atom form** from the start (the five
+`NUM66b` / `NUM66e'` / `NUM66f'` / `NUM66i'` /
+`NUM66j'` among them), and the **Horner route**
+throughout for the `Grind34c*` div/mod
+certificates, the `NUM66X` identities, the `S66r`
+singletons, the `P66` premises and the segment
+files' `closearith`; `TOP66_BAND`'s bound is
+stated as `j ≤ (11761035287 + 2)`, not the folded
+numeral, keeping kernel conversions syntactic.
+One application site needed the atom-form
+treatment beyond the identity statements
+themselves: the front's TUP2_1 step. Phase 65's
+`TOP65_TO_TOP19` passed the argument
+(2439552172 − 1) to `sTUP2_1` against the
+(V − 1)-form identities of its day; at Phase 66's
+4.88 × 10^9 scale the same script shape would
+have forced the fatal `atom − 1` conversion
+against the atom-form `NUM65i'`, so
+`TOP66_TO_TOP20` passes the predecessor literal
+4879104349 — exactly the pattern `TOP65_6` already
+used for its closing — and every conversion stays
+syntactic. With the lessons applied up front, the
+working-tree compile passed on the first attempt:
+**no wrap-up repairs were needed this phase**
+(Loop.v Part 4aa was likewise written directly in
+Part 4z's final form — `M`, `616 ≤ M`, `4 ≤ beta`,
+the `entry_sec` run form). The phase's
+granularity deviations are the standing ones,
+stated plainly: the band
+edge: the primitive walker from `TOP20(11761035289, 2)`
+materialises the `SP(11761035286)` run as a
+~11.8G-pair tuple list and OOM-kills in this cell;
+the band-edge final was therefore verified at
+classify granularity with the validated RLE
+stepper — the walk TUP, `hGRIND_even` 5880517641,
+TUP2_1, TDN, TUP, `CLEANG_even` 11761035285,
+TRANS2_1, pop12 lands exactly on
+`HB [11761035287; 6562513644; TOP20F] 23522070578 1 5 []`
+— the same carry-over argument as the fence
+(every classify step is a proved segment, so
+occurrence carries over). The fence was verified
+at classify granularity as in Phases 61–65; its
+third test point is 16000000000, chosen outside
+this phase's band (j20 ≤ 11761035289).
+
+
 ## Toolchain
 
 - **Coq 8.18.0** (the proof assistant, pre-Rocq rename; compiled with OCaml
