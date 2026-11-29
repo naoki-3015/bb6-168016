@@ -1000,18 +1000,45 @@ j >= 11761035290 in TOP20 parameters only, where the
 twenty-first descent is a new cascade with
 different constants (`ESC_ERA_LAW_66`,
 `ESC_ITER_BIG8_66`).
+That twenty-first descent is now mechanised too
+(Phase 67): a 3741-step CASCADE67 at an arbitrary
+carried tail — a long parse again, longer than
+CASCADE66's 2539 — landing on the TOP21 state
+`HB [3801089625; 2024837306; 194603524; 34706888;
+5914039; 766483; 450144; 65401; 9011; 1391; 225;
+48; 5]
+13187741965 1 23522070579`
+(the frame shrank to thirteen blocks), which closes
+at r21 = 2, 4, 6 and throughout band 21
+(r21 <= 47044141162, the pair grinding cleanly by
+CLEANG_even at counter 23522070578) (`Grind35.v` +
+`Grind35a.v` + `Grind35ab.v` + `Grind35c1-c15.v` +
+`Grind35e1-e75.v` + `Grind35g1-g91.v` +
+`Grind35h.v` + `Grind35j.v` + `Grind35l-p.v` +
+`Grind35m1-m11.v` +
+`Grind35rep.v` + `Grind35s.v`). The result:
+TAIL2_END21 is **proved for
+11761035290 <= j <= 35283105870**, and for j >= 35283105871
+the era law / loop iterations are discharged
+modulo the strictly smaller statement
+**TAIL2_END22** — the totality of the one
+pair (2j, 2) at the one fixed TOP21 state,
+j >= 23522070582 in TOP21 parameters only, where the
+twenty-second descent is a new cascade with
+different constants (`ESC_ERA_LAW_67`,
+`ESC_ITER_BIG8_67`).
 **Not yet claimed:** a complete
 mechanised proof — the S/S′ inductions, the dip clause of G′, the
 ESC entries at R ≥ 1278 (the ESC-era law is proved
 through R ≤ 1276 unconditionally, and for every
 even R ≥ 1278 modulo the single statement
-TAIL2_END21 — the totality of one pair (2j, 2)
-at the one fixed TOP20 state
-`HB [842830717; 63025383; 11807027; 7507436;
-852443; 349099; 218947; 24705; 16550; 2582; 921;
-608; 83; 33; 19; 0]
-6562513644 1 11761035287`, j ≥ 11761035290 in TOP20
-parameters (j ≥ 16640139643 in TOP19 parameters) —
+TAIL2_END22 — the totality of one pair (2j, 2)
+at the one fixed TOP21 state
+`HB [3801089625; 2024837306; 194603524; 34706888;
+5914039; 766483; 450144; 65401; 9011; 1391; 225;
+48; 5]
+13187741965 1 23522070579`, j ≥ 23522070582 in TOP21
+parameters (j ≥ 35283105871 in TOP20 parameters) —
 via the tail at the era slice and the descent in
 Grind14.v, which proves the previous core
 TAIL2_BIG for vM ≤ 5365, the END re-descent
