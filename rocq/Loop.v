@@ -157,7 +157,7 @@ Require Import TM Configs Finite Sections Mirror TokenPass DiagPass
                Grind28n
                Grind28o
                Grind28p Grind29p Grind30p Grind31p Grind32p Grind33p Grind34p
-  Grind35p Grind36p Grind37p.
+  Grind35p Grind36p Grind37p Grind38p.
 
 (* ----------------------------------------------------------------- *)
 (* Part 0: run-totality infrastructure.                              *)
@@ -2515,6 +2515,69 @@ Lemma ESC_ITER_BIG8_69_step : TAIL2_END24 ->
 Proof.
   intros Hend M beta HM Hb.
   destruct (ESC_ITER_BIG8_69 Hend M beta HM Hb) as [P' [t [c [Hr [Hs Ht]]]]].
+  unfold loop_step.
+  exists P', (2 * beta + 4), t, c.
+  split; [exact Ht |]. split; [exact Hr |]. split; [exact Hs | lia].
+Qed.
+
+(* ============================================================ *)
+(* Part 4ae (Phase 70): the same discharge modulo the strictly  *)
+(* smaller core TAIL2_END25 (Grind38p.v).  Phase 70             *)
+(* characterised the twenty-fourth re-descent of the TOP23      *)
+(* state (rocq/hsim70.py): TOP23's front + GRIND24 + DIPGRIND   *)
+(* (105259407754, 2(j - 105259407757)) lands on the DIP24        *)
+(* spine, from which a FIXED 3236-step parse CASCADE70          *)
+(* (arbitrary tail) regrows the stack onto the TOP24 state      *)
+(* HB [26232447061; 3052983444; 1181183951; 735811771; 83962875; 42618613; 20005395; 11093051; 2675963; 1361450; 131450; 43587; 24413; 5311; 2881; 1065; 556; 50; 14; 5] 149972557538 1 224257712447 *)
+(* ((r24, 2) :: (1, 1) :: (1, 2)^(beta - 1)),                   *)
+(* r24 = 2(j - 105259407757).  The TOP24 frame GREW by four     *)
+(* blocks against TOP23 (21 blocks against 17).  TOP24 closes   *)
+(* for r24 = 2, 4, 6 outright and for 8 <= r24 <= 448515424898  *)
+(* by CLEANG_even at counter 105259407754, so TAIL2_END24 is    *)
+(* proved for 105259407758 <= j <= 329517120206 (TOP23           *)
+(* parameters).  For r24 >= 448515424900 the GRIND25 pair       *)
+(* takes the DIPDESC boundary a twenty-fifth time and the walk  *)
+(* descends through a TWENTY-FIFTH cascade (new constants       *)
+(* again, not a periodic cycle); the residual is TAIL2_END25:   *)
+(* the TOP24 totality at r24 = 2j, j >= 224257712450 (TOP24      *)
+(* parameters).  Via TAIL2_END24_of70 + ESC_ERA_LAW_70 the      *)
+(* ESC instances at every even R >= 1278 now rest on            *)
+(* TAIL2_END25 alone.                                           *)
+(* ============================================================ *)
+
+Lemma ESC_ITER_BIG8_70 : TAIL2_END25 ->
+  forall M beta, 616 <= M -> 4 <= beta ->
+  exists P' t c, run t (entry_sec (false :: repeat true (2 * M + 52)) beta) = Some c
+    /\ cfg_sim c (entry_sec P' (2 * beta + 4))
+    /\ 1 <= t.
+Proof.
+  intros Hend M beta HM Hb.
+  destruct (PASS (false :: repeat true (2 * M + 52)) (beta - 2) ltac:(lia))
+    as [c1 [Hr1 Hs1]].
+  rewrite (esc_bridge (2 * M + 52) (beta - 2)) in Hs1.
+  destruct (ESC_ERA_LAW_70 Hend M beta HM ltac:(lia))
+    as [n2 [c2 [pb [a [Hr2 [Hs2 Ha]]]]]].
+  destruct (run_trans_sim _ _ _ _ _ _ Hr1 Hs1 Hr2) as [c2' [Hr HsT]].
+  assert (Hs : cfg_sim c2' (rcsec (false :: repeat true (S a) ++ enc pb)
+                                  (2 * beta + 2) [(1, 2)]))
+    by (eapply cfg_sim_trans; eassumption).
+  assert (Hfin : rcsec (false :: repeat true (S a) ++ enc pb)
+                       (2 * beta + 2) [(1, 2)]
+                 = entry_sec (false :: repeat true (S a) ++ enc pb)
+                             (2 * beta + 4)).
+  { unfold entry_sec.
+    replace (2 * beta + 4 - 2) with (2 * beta + 2) by lia.
+    reflexivity. }
+  rewrite Hfin in Hs.
+  exists (false :: repeat true (S a) ++ enc pb).
+  eexists. exists c2'. split; [exact Hr |]. split; [exact Hs | lia].
+Qed.
+Lemma ESC_ITER_BIG8_70_step : TAIL2_END25 ->
+  forall M beta, 616 <= M -> 4 <= beta ->
+  loop_step (false :: repeat true (2 * M + 52)) beta.
+Proof.
+  intros Hend M beta HM Hb.
+  destruct (ESC_ITER_BIG8_70 Hend M beta HM Hb) as [P' [t [c [Hr [Hs Ht]]]]].
   unfold loop_step.
   exists P', (2 * beta + 4), t, c.
   split; [exact Ht |]. split; [exact Hr |]. split; [exact Hs | lia].
