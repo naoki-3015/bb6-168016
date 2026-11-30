@@ -157,7 +157,7 @@ Require Import TM Configs Finite Sections Mirror TokenPass DiagPass
                Grind28n
                Grind28o
                Grind28p Grind29p Grind30p Grind31p Grind32p Grind33p Grind34p
-  Grind35p Grind36p Grind37p Grind38p Grind39p.
+  Grind35p Grind36p Grind37p Grind38p Grind39p Grind40p.
 
 (* ----------------------------------------------------------------- *)
 (* Part 0: run-totality infrastructure.                              *)
@@ -2641,6 +2641,69 @@ Lemma ESC_ITER_BIG8_71_step : TAIL2_END26 ->
 Proof.
   intros Hend M beta HM Hb.
   destruct (ESC_ITER_BIG8_71 Hend M beta HM Hb) as [P' [t [c [Hr [Hs Ht]]]]].
+  unfold loop_step.
+  exists P', (2 * beta + 4), t, c.
+  split; [exact Ht |]. split; [exact Hr |]. split; [exact Hs | lia].
+Qed.
+
+(* ============================================================ *)
+(* Part 4ag (Phase 72): the same discharge modulo the strictly  *)
+(* smaller core TAIL2_END27 (Grind40p.v).  Phase 72             *)
+(* characterised the twenty-sixth re-descent of the TOP25       *)
+(* state (rocq/hsim72.py): TOP25's front + GRIND26 + DIPGRIND   *)
+(* (448515424898, 2(j - 448515424901)) lands on the DIP26        *)
+(* spine, from which a FIXED 9933-step parse CASCADE72          *)
+(* (arbitrary tail) regrows the stack onto the TOP26 state      *)
+(* HB [145941053091; 22294047517; 11347936802; 5868482479; 3006963066; 245140838; 31687688; 13880557; 8471662; 1060669; 174239; 104511; 17481; 12514; 2964; 523; 265; 14; 5] 658375001412 1 904006860901 *)
+(* ((r26, 2) :: (1, 1) :: (1, 2)^(beta - 1)),                   *)
+(* r26 = 2(j - 448515424901).  The TOP26 frame GREW by four     *)
+(* blocks against TOP25 (20 blocks against 16).  TOP26 closes   *)
+(* for r26 = 2, 4, 6 outright and for 8 <= r26 <= 1808013721806 *)
+(* by CLEANG_even at counter 904006860900, so TAIL2_END26 is    *)
+(* proved for 448515424902 <= j <= 1352522285804 (TOP25          *)
+(* parameters).  For r26 >= 1808013721808 the GRIND27 pair      *)
+(* takes the DIPDESC boundary a twenty-seventh time and the     *)
+(* walk descends through a TWENTY-SEVENTH cascade (new          *)
+(* constants again, not a periodic cycle); the residual is     *)
+(* TAIL2_END27: the TOP26 totality at r26 = 2j,                 *)
+(* j >= 904006860904 (TOP26 parameters).  Via                   *)
+(* TAIL2_END26_of72 + ESC_ERA_LAW_72 the ESC instances at       *)
+(* every even R >= 1278 now rest on TAIL2_END27 alone.          *)
+(* ============================================================ *)
+
+Lemma ESC_ITER_BIG8_72 : TAIL2_END27 ->
+  forall M beta, 616 <= M -> 4 <= beta ->
+  exists P' t c, run t (entry_sec (false :: repeat true (2 * M + 52)) beta) = Some c
+    /\ cfg_sim c (entry_sec P' (2 * beta + 4))
+    /\ 1 <= t.
+Proof.
+  intros Hend M beta HM Hb.
+  destruct (PASS (false :: repeat true (2 * M + 52)) (beta - 2) ltac:(lia))
+    as [c1 [Hr1 Hs1]].
+  rewrite (esc_bridge (2 * M + 52) (beta - 2)) in Hs1.
+  destruct (ESC_ERA_LAW_72 Hend M beta HM ltac:(lia))
+    as [n2 [c2 [pb [a [Hr2 [Hs2 Ha]]]]]].
+  destruct (run_trans_sim _ _ _ _ _ _ Hr1 Hs1 Hr2) as [c2' [Hr HsT]].
+  assert (Hs : cfg_sim c2' (rcsec (false :: repeat true (S a) ++ enc pb)
+                                  (2 * beta + 2) [(1, 2)]))
+    by (eapply cfg_sim_trans; eassumption).
+  assert (Hfin : rcsec (false :: repeat true (S a) ++ enc pb)
+                       (2 * beta + 2) [(1, 2)]
+                 = entry_sec (false :: repeat true (S a) ++ enc pb)
+                             (2 * beta + 4)).
+  { unfold entry_sec.
+    replace (2 * beta + 4 - 2) with (2 * beta + 2) by lia.
+    reflexivity. }
+  rewrite Hfin in Hs.
+  exists (false :: repeat true (S a) ++ enc pb).
+  eexists. exists c2'. split; [exact Hr |]. split; [exact Hs | lia].
+Qed.
+Lemma ESC_ITER_BIG8_72_step : TAIL2_END27 ->
+  forall M beta, 616 <= M -> 4 <= beta ->
+  loop_step (false :: repeat true (2 * M + 52)) beta.
+Proof.
+  intros Hend M beta HM Hb.
+  destruct (ESC_ITER_BIG8_72 Hend M beta HM Hb) as [P' [t [c [Hr [Hs Ht]]]]].
   unfold loop_step.
   exists P', (2 * beta + 4), t, c.
   split; [exact Ht |]. split; [exact Hr |]. split; [exact Hs | lia].
