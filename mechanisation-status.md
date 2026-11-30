@@ -5881,6 +5881,279 @@ third test point is 672773137347 = 3 × 224257712449,
 chosen outside
 this phase's band (j24 ≤ 224257712449).
 
+**Phase 71 (2026-11-30): the TOP24 state's twenty-fifth
+descent mechanised as a fixed parse; TAIL2_END25
+proved for 224257712450 ≤ j ≤ 672773137350 and reduced to
+the TOP25-state core TAIL2_END26.** Phase 70 left
+the core TAIL2_END25 — the TOP24 totality at
+r24 = 2j, j ≥ 224257712450, where the GRIND25 pair
+(r24 − 6, 2) at counter 224257712446 exceeds the
+`CLEANG_even` floor r24 ≤ 448515424898 and the rounds
+take the DIPDESC boundary a twenty-fifth time. Phase 71
+traces that twenty-fifth descent in the new harness
+`rocq/hsim71.py` (the RLE stepper first validated
+by exact reproduction of the Phase 59–70 chains
+— 49380 steps in total across the twelve phases,
+0 mismatches; the classified chains at
+(224257712450, 2) and (224257712450, 3) are 781 steps each
+to the era landing and identical modulo the β tail
+over steps 1..779 (the front plus all 773 cascade
+steps; the two closing steps are β-dependent by
+design — TRANS2_1 then pop12 (β − 1)) — the parse is
+(j, β)-uniform; the
+TOP25 finals asserted verbatim at seven (j25, β)
+points — all seven walked primitively; the
+band edge j25 = 448515424901,
+A = 897030849802 at classify granularity (see the fix-up
+note); the twenty-sixth fence — the GRIND26 state
+and the DIPGRIND (448515424898, r25 − 897030849802)
+landing — asserted at j25 = 448515424902 /
+448515424903 / 1345546274703 at classify granularity;
+a primitive-step audit. NO span-sliced walk queues
+were built this phase (the Phase 56/57/58 queues'
+remainders are still open; the assembled evidence
+is in `build-logs-71/hsim71-parts-summary.txt`. The
+mechanisation below does not depend on those
+queues: every CASCADE71 step statement was fixed
+by the chains at β = 2 and β = 3 before generation,
+and the files are kernel-verified) and finds the
+twenty-fifth descent is again a **fixed parse,
+uniform in (j, β)** — a **much shorter** one this time
+(773 steps, against CASCADE70's 3236; cf.
+CASCADE64's 3081):
+
+- **TOP71_TO_TOP25**: TOP24's front (sTUP +
+  `hGRIND_even` 112128856221 + TUP2_1 + TDN + sTUP —
+  the Phase 70 front verbatim, reusing Grind38h's
+  `S70h0` / `S70g1` / `S70g2`, Grind38a's
+  `NUM70h` / `NUM70b` / `NUM70i'` and Grind38ab's
+  `NUM70a`, plus the new `S71a1` and `S71f1`–`f3`)
+  reaches GRIND25, and **DIPGRIND
+  (224257712446, 2(j − 224257712449))** lands on the DIP25
+  spine
+  `HC [149972557538; 26232447061; 3052983444; 1181183951;
+  735811771; 83962875; 42618613; 20005395; 11093051; 2675963; 1361450;
+  131450; 43587; 24413; 5311; 2881; 1065; 556; 50; 14; 5]
+  0 3 2 ((1, 2)^224257712446 ++ W)`,
+  W = ((2(j − 224257712449), 2) :: (1, 1) ::
+  (1, 2)^(β − 1)).
+- **CASCADE71** (a fixed parse of **773 steps**;
+  every frame and counter a literal; stated for an
+  **arbitrary tail w**): dominated by sTUP (173),
+  TDN (111), pop12 (102), DIPGRIND (74),
+  TUP2_1 (60), `hGRIND_even` (49), PUSH (44),
+  PX2A (36) and POP (31), with TRANS2_1 (18),
+  CLEANG_odd (17), PUSHX (16), CLEANG_even (14),
+  PX2Bgen (9), PX2B0 (9), PX2A0 (5), hGRIND (4)
+  and TRANS2_2 (1) making up the rest — again
+  **no interior DIPDESC step and no DIPGRIND step
+  with r = 1**, so both of the generator's Phase 69
+  special branches (the interior-DIPDESC emission
+  and the r = 1 merge-gap bridge) go unused this
+  phase; the last cascade step is a pop12 singleton
+  at counter 224257712448, discharged by the
+  factored `S71r` route;
+  the frame **shrinks to 16 blocks** (after Phase 59's
+  11 → 9 shrink, Phase 60's 9 → 9 standstill,
+  Phase 61's 9 → 13 growth, Phase 62's 13 → 13
+  standstill, Phase 63's 13 → 12 shrink,
+  Phase 64's 12 → 13 growth, Phase 65's
+  13 → 12 shrink, Phase 66's 12 → 16 growth,
+  Phase 67's 16 → 13 shrink, Phase 68's 13 → 17
+  growth, Phase 69's 17 → 17 standstill,
+  Phase 70's 17 → 21 growth and Phase 71's
+  21 → 16 shrink) — landing at the **TOP25 state**
+  `HB [52464894125; 26923062600; 2589186773; 1601251241;
+  221248228; 27158224; 1360629; 831320; 150379; 91276;
+  10676; 1391; 225; 48; 5]
+  321765375861 1 448515424899 W`.
+- **TOP25 closes by the size of r25 = 2(j −
+  224257712449)**: r25 = 2 (**TOP71_2**: TRANS2_1 +
+  CASCADE_POPFIN, A = 448515424899 + β); r25 = 4
+  (**TOP71_4**: TUP + `hGRIND_even` 224257712447 +
+  TRANS2_2 + CASCADE_POPFIN, A = β + 2); r25 = 6
+  (**TOP71_6**: TUP + `hGRIND_even` 224257712447 +
+  TUP2_1 + TDN + TRANS2_1 + CASCADE_POPFIN,
+  A = β + 4); and band 25, 8 ≤ r25 ≤ 897030849802
+  (**TOP71_BAND**, r25 = 2j25, 4 ≤ j25 ≤
+  (448515424899 + 2): sTUP + `hGRIND_even` 224257712447 +
+  TUP2_1 + TDN + sTUP
+  onto GRIND26, then `CLEANG_even` at counter
+  224257712446 — the floor (r25 − 8)/2 + 1 ≤ 224257712446
+  is exactly r25 ≤ 897030849802 — then TRANS2_1 +
+  CASCADE_POPFIN, A = r25 + β − 2).
+- **The twenty-sixth fence**: at r25 ≥ 897030849804
+  (j25 ≥ 448515424902; TOP24 parameter j ≥ 672773137351)
+  the pair (r25 − 6, 2) at counter 448515424898 again
+  exceeds the floor and the rounds take the
+  DIPDESC boundary a twenty-sixth time; hsim71.py
+  asserts the GRIND26 state and the twenty-sixth
+  DIPGRIND landing there. The twenty-sixth descent
+  is again expected to be a new cascade with
+  different constants — the bands remain finite
+  parses, not a cycle induction (the Phase 38
+  strategic verdict, holding).
+
+It is smaller than TAIL2_END25 on every axis: one
+pair at one fixed TOP25 state (one full cycle below
+the TOP24 state), and only the range j ≥ 672773137351 in
+TOP24 parameters — the whole range
+224257712450 ≤ j ≤ 672773137350 is proved. The core's range
+shrank from [224257712450, ∞) to [672773137351, ∞); the band
+width grew again (224257712449 → 448515424901).
+Stated plainly: **TAIL2_END25 does NOT fall outright
+in Phase 71 — it is PROVED for
+224257712450 ≤ j ≤ 672773137350 and reduced, above that, to
+TAIL2_END26**: via **`TAIL2_END25_of71`** and
+**`ESC_ERA_LAW_71`**, and Loop.v Part 4af's
+**`ESC_ITER_BIG8_71` / `ESC_ITER_BIG8_71_step`**,
+**H_LOOP's ESC side now rests on TAIL2_END26
+alone**. The reduction chain CASCADE_LANDING →
+CASCADE_STAGE4_BIG → CASCADE_STAGE4_TAIL →
+TAIL2_BIG → TAIL2_END → TAIL2_END2 → TAIL2_END3 →
+TAIL2_END4 → TAIL2_END5 → TAIL2_END6 → TAIL2_END7
+→ TAIL2_END8 → TAIL2_END9 → TAIL2_END10 →
+TAIL2_END11 → TAIL2_END12 → TAIL2_END13 →
+TAIL2_END14 → TAIL2_END15 → TAIL2_END16 → TAIL2_END17
+→ TAIL2_END18 → TAIL2_END19 → TAIL2_END20 → TAIL2_END21
+→ TAIL2_END22 → TAIL2_END23 → TAIL2_END24 → TAIL2_END25
+→ TAIL2_END26
+is fully mechanised. No F-26: every Phase 71
+closing statement was machine-tested before
+mechanisation, and the fence statements (and the
+band edge) were machine-tested at classify
+granularity (see the fix-up note).
+
+**Mechanised (new files Grind39.v, Grind39a.v,
+Grind39ab.v, Grind39c1–c15.v, Grind39e1–e79.v,
+Grind39g1–g30.v, Grind39h.v, Grind39j.v, Grind39l.v,
+Grind39m.v, Grind39m1–m13.v, Grind39n.v,
+Grind39o.v, Grind39p.v, Grind39rep.v, Grind39s.v —
+149 files; Loop.v 2828 lines).**
+`CASCADE71` (as the composition of the 41
+sub-lemmas `CASCADE71a`–`CASCADE71ao`),
+`TOP71_TO_TOP25`, `TOP71_2`, `TOP71_4`, `TOP71_6`,
+`TOP71_BAND`, the Definition `TAIL2_END26`,
+`TAIL2_END25_of71`, `ESC_ERA_LAW_71`; Loop.v
+Part 4af adds `ESC_ITER_BIG8_71` /
+`ESC_ITER_BIG8_71_step`.
+Full clean rebuild of all **1708**
+files passes (fresh copy `rebuild71/`; every file's
+accepted build is untuned; all 1708 .vo
+byte-identical to the working tree); the Phase 71 files' own 7
+audits
+and Loop.v's 61 audits report "Closed under the
+global context" (392 closed audits across
+all 1708 build logs, no Axioms sections); no
+Admitted / Axiom / Parameter in the 252375 lines
+of .v sources. The checkpointed phase10
+background run was not disturbed (read-only
+checks only; its checkpoint/log timestamps
+remain 2026-11-24), and neither were the Phase 56
+slice queues; the Phase 58 queues were stopped
+by hand for the Phase 71 compiles and the clean
+rebuild — and relaunched after the rebuild
+completed (driver log `phase58-work/queues-driver.log`; the
+queues' checkpoints persist on disk, the same
+stop-for-compiles pattern Phases 58-70 used).
+
+**Phase 71 fix-up note.** The Phase 68/69/70 lessons
+were applied from the start — CASCADE71 split
+into 41 sub-lemmas, the numeral identities
+factored into `NUM71X*`, the repeat-list
+identities as `REP71`, the factored S-forms and
+closed side goals through pre-proved lemmas
+(`S71f1`–`f3` / `S71a1` / `S71g1` / `S71g2` /
+`S71h0`), the TOP25 front reusing Grind38h's
+`S70h0` / `S70g1` / `S70g2`, Grind38a's
+`NUM70h` / `NUM70b` / `NUM70i'` and Grind38ab's
+`NUM70a` verbatim, every S-identity stated in
+**atom form** from the start (the five
+`NUM71b` / `NUM71e'` / `NUM71f'` / `NUM71i'` /
+`NUM71j'` among them), and the **Horner route**
+throughout for the `Grind39c*` div/mod
+certificates, the `NUM71X` identities, the `S71r`
+singletons, the `P71` premises and the segment
+files' `closearith`; `TOP71_BAND`'s bound is
+stated as `j ≤ (448515424899 + 2)`, not the folded
+numeral, keeping kernel conversions syntactic.
+The front's TUP2_1 step passes the predecessor
+literal 224257712445 — exactly the pattern
+`TOP70_TO_TOP24` used — and every conversion stays
+syntactic. The Phase 70 tail-generator lesson was
+applied structurally: the tail files use DISTINCT
+`hGRIND_even` parameter tokens (`@T70@` for the
+TOP24 front, value 112128856221; `@T71@` for the
+TOP25 closings, value 224257712447), the front
+definition is written by a dedicated adapter
+pair, and before compiling, every `hGRIND_even`
+literal in the generated files was pinned against
+the premise lemmas (`S70g1` / `S70g2` in
+Grind38h.v for the front; `S71g1` / `S71g2` in
+Grind39h.v for the closings) and a stale-literal
+sweep over all Grind39 files came back empty —
+no Grind39 tail file was OOM-killed. The cascade
+itself had no generated-proof slip: CASCADE71
+contains no DIPGRIND step with r = 1 and no
+interior DIPDESC step, so the two Phase 69
+generator branches for those cases were carried
+over but never exercised; the cascade's only
+unusual step is its last, a pop12 singleton at
+counter 224257712448, discharged by the factored
+`S71r` route like the other big singletons. One
+slip did occur in the tail companion and was
+caught at compile time: Phase 71 is a CARRY phase
+for the `NUM71a` summand decomposition
+(ms = 224257712447 mod 2^20 = 860479, and
+2·ms + 4 = 2^20 + 672386), where the generator's
+carry branch leaves the ring lemma `R71a2` to
+reshape the goal — the bare `rewrite R71a2.`
+stack-overflows at this scale, the fully-applied
+`exact (R71a2 …)` route stack-overflows in
+conversion, and the eqb / vm_compute route on
+the full identity OOM-kills (all three
+machine-tested; Phase 70 was a non-carry phase —
+2·ms + 4 = mx exactly — so its `E70a2` route
+never exercised this branch). The fix was made
+in the generator: the carry branch now emits
+the SMALL quotient identity `E71a2`
+(213868 + 213868 + 1 = 427737, by eqb / vm_compute
+on small numbers) and rewrites with the FULLY
+INSTANTIATED `R71a2`, then `E71a2`, so the
+closing reflexivity is syntactic; `Grind39ab`
+then compiled in seconds. Two further adapter
+slips were caught and fixed before (or at)
+generation: the first `write_tail71c.py` run
+wrote its output over `rocq/Grind38p.v` (the
+tail-c adapter lacked the output-filename pair);
+`Grind38p.v` was restored byte-identical from
+`rebuild70/` (md5 6767c65484365c4b05272cf4c294218b,
+matching the submission copy), the pair was
+fixed at the specific-line level, and the
+re-run wrote `Grind39p.v` correctly; and
+`write_tail71b.py`'s first run failed on an
+un-renamed `S24` in its frame literal (the
+blanket S/SH pairs were missing from the
+tail-b adapter) — added and re-ran. The phase's
+granularity deviations are the standing ones,
+stated plainly: the band
+edge: the primitive walker from `TOP25(448515424901, 2)`
+materialises the `SP(224257712446)` run as a
+~448G-pair tuple list and OOM-kills in this cell;
+the band-edge final was therefore verified at
+classify granularity with the validated RLE
+stepper — the walk sTUP, `hGRIND_even` 224257712447,
+TUP2_1, TDN, sTUP, `CLEANG_even` 448515424897,
+TRANS2_1, pop12 lands exactly on
+`HB [448515424899; 321765375861; TOP25F] 897030849802 1 5 []`
+— the same carry-over argument as the fence
+(every classify step is a proved segment, so
+occurrence carries over). The fence was verified
+at classify granularity as in Phases 61–70; its
+third test point is 1345546274703 = 3 × 448515424901,
+chosen outside
+this phase's band (j25 ≤ 448515424901).
+
 ## Toolchain
 
 - **Coq 8.18.0** (the proof assistant, pre-Rocq rename; compiled with OCaml
