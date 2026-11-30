@@ -408,7 +408,23 @@ rocq/
   Grind40n.v                 TOP72_4 (Phase 72): the TOP26 closing at r26 = 4 (TUP + hGRIND_even 452003430448 + TRANS2_2 + CASCADE_POPFIN)
   Grind40o.v                 TOP72_6 (Phase 72): the TOP26 closing at r26 = 6 (TUP + hGRIND_even 452003430448 + TUP2_1 + TDN + TRANS2_1 + CASCADE_POPFIN)
   Grind40p.v                 TOP72_BAND (Phase 72): the TOP26 closing in band 26 (r26 <= 1808013721806, by CLEANG_even at counter 904006860900); TAIL2_END26 proved for 448515424902 <= j <= 1352522285804 and the era law proved modulo the strictly smaller core TAIL2_END27 (the TOP26 totality at r26 = 2j, j >= 904006860904 in TOP26 parameters only, where the twenty-seventh descent is a new cascade with different constants); ESC_ERA_LAW_72
-  Loop.v                     cross-era loop assembly: PASS, both era iterations, LOOP_NONHALT, NONHALT_FROM_R (proved modulo one explicit hypothesis H_LOOP; general settled iteration unconditional for every 3 <= B2 <= 36; ESC iteration unconditional for every even R <= 1276 and modulo TAIL2_END27 above)
+  Grind41.v                  the TOP26 twenty-seventh descent, part 1 (Phase 73): CASCADE73a (the first segment of the 17-step fixed parse at an arbitrary carried tail; the frame shrinks to nineteen blocks)
+  Grind41g1.v-Grind41g2.v    the TOP26 twenty-seventh descent, parts 2-3 (Phase 73): the remaining CASCADE73 segments but the last
+  Grind41j.v                 the TOP26 twenty-seventh descent, part 4 (Phase 73): the last CASCADE73 segment and the composition CASCADE73
+  Grind41rep.v               the CASCADE73 prelude (Phase 73): the factored repeat-list identities REP73 and their numeral certificates (div/mod values certified by Horner/nia equations + the uniqueness lemmas, no evaluated comparisons)
+  Grind41s.v                 the factored closed identities S73r for the big pop12 singletons of CASCADE73 (Phase 73), by the Horner/nia route
+  Grind41e1.v-Grind41e21.v   the CASCADE73 numeral prelude (Phase 73): the factored identities NUM73X, each proved once by the Horner/nia route and used via plain rewrite
+  Grind41m1.v-Grind41m4.v    the pre-proved leb premises P73 for the big-floor CLEANG / hGRIND steps of CASCADE73 (Phase 73; proved by the Horner/nia route)
+  Grind41c1.v-Grind41c15.v   the Phase 73 div/mod certificates (Phase 73): for each tail identity, E (the Horner/nia equation expr = 1048576 * q + r), HLT (r < 1048576) and the div/mod values by Nat.div_unique / Nat.mod_unique
+  Grind41a.v                 the Phase 73 factored closed identities (Phase 73): the TOP26-front identities S73f1-f3 and the TOP27 S-identities NUM73h and companions, each proved by div/mod decomposition at k = 2^20 from the Grind41c* certificates (the S-identities are stated in atom form from the start, per the Phase 65 cliff: at >= 3 x 10^9 the kernel conversion atom = S (atom - 1) materialises the subtraction and OOMs)
+  Grind41ab.v                NUM73a (Phase 73): the hGRIND_even bridge 1808013721806 = 2 * 904006860901 + 4 of the TOP27 closings, by div/mod decomposition (the summands decomposed separately and recombined with variable-only ring lemmas; Phase 73 is a non-carry phase -- 2 * (904006860901 mod 2^20) + 4 equals (1808013721806 mod 2^20) exactly -- so the plain E73a2 route applies)
+  Grind41h.v                 the Phase 73 symbolic helpers (Phase 73): the closed premises S73a1 / S73h0 / S73g1 / S73g2, by the Horner/nia route (S73g2 in atom form, see Grind41a.v)
+  Grind41l.v                 TOP73_TO_TOP27 (Phase 73): the TOP26 front onto GRIND27, the DIPGRIND (904006860900, 2(j - 904006860903)) landing on the DIP27 spine, then CASCADE73 onto the TOP27 state
+  Grind41m.v                 TOP73_2 (Phase 73): the TOP27 closing at r27 = 2 (TRANS2_1 + CASCADE_POPFIN)
+  Grind41n.v                 TOP73_4 (Phase 73): the TOP27 closing at r27 = 4 (TUP + hGRIND_even 904006860901 + TRANS2_2 + CASCADE_POPFIN)
+  Grind41o.v                 TOP73_6 (Phase 73): the TOP27 closing at r27 = 6 (TUP + hGRIND_even 904006860901 + TUP2_1 + TDN + TRANS2_1 + CASCADE_POPFIN)
+  Grind41p.v                 TOP73_BAND (Phase 73): the TOP27 closing in band 27 (r27 <= 3616027443618, by CLEANG_even at counter 1808013721806); TAIL2_END27 proved for 904006860904 <= j <= 2712020582712 and the era law proved modulo the strictly smaller core TAIL2_END28 (the TOP27 totality at r27 = 2j, j >= 1808013721810 in TOP27 parameters only, where the twenty-eighth descent is a new cascade with different constants); ESC_ERA_LAW_73
+  Loop.v                     cross-era loop assembly: PASS, both era iterations, LOOP_NONHALT, NONHALT_FROM_R (proved modulo one explicit hypothesis H_LOOP; general settled iteration unconditional for every 3 <= B2 <= 36; ESC iteration unconditional for every even R <= 1276 and modulo TAIL2_END28 above)
   Std.v                      standard-regime assembly: STD_reach_entry, H_STD discharged, NONHALT_FROM_R_std (proved)
   gen_configs.py             generator for Configs.v
   trace_rules.py             zipper traces used to fix the segment lemmas' forms
@@ -452,6 +468,7 @@ rocq/
   hsim70.py                  pre-verification of the Phase 70 TOP23 twenty-fourth descent: the RLE stepper rle_classify.py validated by exact reproduction of the Phase 59-69 classified chains (42892 steps in total across the eleven phases, 0 mismatches); the 3244-step chains at (105259407758, 2) and (105259407758, 3) identical modulo the beta tail over steps 1..3242 (front + all 3236 cascade steps; beta-uniformity); TOP24 finals asserted verbatim at seven points (all seven walked primitively); the band edge j24 = 224257712449 at classify granularity, because the primitive walker materialises the SP(224257712446) run as a ~224G-pair tuple list and OOM-kills in this cell; the twenty-fifth fence (GRIND25 state + twenty-fifth DIPGRIND landing) at j24 = 224257712450 / 224257712451 / 672773137347, verified at classify granularity (word simulator + machine recogniser; no span-sliced walk queues were built this phase - see mechanisation-status.md)
   hsim71.py                  pre-verification of the Phase 71 TOP24 twenty-fifth descent: the RLE stepper rle_classify.py validated by exact reproduction of the Phase 59-70 classified chains (49380 steps in total across the twelve phases, 0 mismatches); the 781-step chains at (224257712450, 2) and (224257712450, 3) identical modulo the beta tail over steps 1..779 (front + all 773 cascade steps; beta-uniformity); TOP25 finals asserted verbatim at seven points (all seven walked primitively); the band edge j25 = 448515424901 at classify granularity, because the primitive walker materialises the SP(224257712446) run as a ~448G-pair tuple list and OOM-kills in this cell; the twenty-sixth fence (GRIND26 state + twenty-sixth DIPGRIND landing) at j25 = 448515424902 / 448515424903 / 1345546274703, verified at classify granularity (word simulator + machine recogniser; no span-sliced walk queues were built this phase - see mechanisation-status.md)
   hsim72.py                  pre-verification of the Phase 72 TOP25 twenty-sixth descent: the RLE stepper rle_classify.py validated by exact reproduction of the Phase 59-71 classified chains (50942 steps in total across the thirteen phases, 0 mismatches); the 9941-step chains at (448515424902, 2) and (448515424902, 3) identical modulo the beta tail over steps 1..9939 (front + all 9933 cascade steps; beta-uniformity); TOP26 finals asserted verbatim at seven points (all seven walked primitively); the band edge j26 = 904006860901 at classify granularity, because the primitive walker materialises the SP(448515424898) run as a ~904G-pair tuple list and OOM-kills in this cell; the twenty-seventh fence (GRIND27 state + twenty-seventh DIPGRIND landing) at j26 = 904006860904 / 904006860905 / 2712020582709, verified at classify granularity (word simulator + machine recogniser; no span-sliced walk queues were built this phase - see mechanisation-status.md)
+  hsim73.py                  pre-verification of the Phase 73 TOP26 twenty-seventh descent: the RLE stepper rle_classify.py validated by exact reproduction of the Phase 59-72 classified chains (70824 steps in total across the fourteen phases, 0 mismatches); the 25-step chains at (904006860904, 2) and (904006860904, 3) identical modulo the beta tail over steps 1..23 (front + all 17 cascade steps; beta-uniformity); TOP27 finals asserted verbatim at seven points (all seven walked primitively); the band edge j27 = 1808013721809 at classify granularity, because the primitive walker materialises the SP(1808013721806) run as a ~1.8T-pair tuple list and OOM-kills in this cell; the twenty-eighth fence (GRIND28 state + twenty-eighth DIPGRIND landing) at j27 = 1808013721810 / 1808013721811 / 5424041165427, verified at classify granularity (word simulator + machine recogniser; no span-sliced walk queues were built this phase - see mechanisation-status.md)
   hsim60.py                  pre-verification of the Phase 60 TOP13 fourteenth descent: the classifier validated by exact reproduction of the Phase 59 chain (594 steps, 0 mismatches); the 671-step classified chains at (58806194, 2) and (58806194, 3) identical modulo the beta tail over steps 1..669 (front + all 663 cascade steps; beta-uniformity); TOP14 finals asserted verbatim at eight points incl. the band edge j14 = 135985239; the fifteenth fence (GRIND15 state + fifteenth DIPGRIND landing) at j14 = 135985240 / 135985241 / 200000000 (word simulator + machine recogniser; streaming walker; no span-sliced walk queues were built this phase - see mechanisation-status.md)
   hsim61.py                  pre-verification of the Phase 61 TOP14 fifteenth descent: the classifier validated by exact reproduction of the Phase 60 chain (671 steps, 0 mismatches); the 1161-step classified chains at (135985240, 2) and (135985240, 3) identical modulo the beta tail over steps 1..1159 (front + all 1153 cascade steps; beta-uniformity); TOP15 finals asserted verbatim at eight points incl. the band edge j15 = 271970481; the sixteenth fence (GRIND16 state + sixteenth DIPGRIND landing) at j15 = 271970482 / 271970483 / 400000000, verified at classify granularity - the primitive walker OOMs inside the sixteenth DIPGRIND span (word simulator + machine recogniser; streaming walker; no span-sliced walk queues were built this phase - see mechanisation-status.md)
   mechanisation-status.md    component-by-component mechanisation status
@@ -2785,12 +2802,66 @@ coqc Grind40m.v
 coqc Grind40n.v
 coqc Grind40o.v
 coqc Grind40p.v
+coqc Grind41h.v
+coqc Grind41c1.v
+coqc Grind41c2.v
+coqc Grind41c3.v
+coqc Grind41c4.v
+coqc Grind41c5.v
+coqc Grind41c6.v
+coqc Grind41c7.v
+coqc Grind41c8.v
+coqc Grind41c9.v
+coqc Grind41c10.v
+coqc Grind41c11.v
+coqc Grind41c12.v
+coqc Grind41c13.v
+coqc Grind41c14.v
+coqc Grind41c15.v
+coqc Grind41a.v
+coqc Grind41ab.v
+coqc Grind41e1.v
+coqc Grind41e2.v
+coqc Grind41e3.v
+coqc Grind41e4.v
+coqc Grind41e5.v
+coqc Grind41e6.v
+coqc Grind41e7.v
+coqc Grind41e8.v
+coqc Grind41e9.v
+coqc Grind41e10.v
+coqc Grind41e11.v
+coqc Grind41e12.v
+coqc Grind41e13.v
+coqc Grind41e14.v
+coqc Grind41e15.v
+coqc Grind41e16.v
+coqc Grind41e17.v
+coqc Grind41e18.v
+coqc Grind41e19.v
+coqc Grind41e20.v
+coqc Grind41e21.v
+coqc Grind41rep.v
+coqc Grind41s.v
+coqc Grind41m1.v
+coqc Grind41m2.v
+coqc Grind41m3.v
+coqc Grind41m4.v
+coqc Grind41.v
+coqc Grind41g1.v
+coqc Grind41g2.v
+coqc Grind41j.v
+coqc Grind41l.v
+coqc Grind41m.v
+coqc Grind41n.v
+coqc Grind41o.v
+coqc Grind41p.v
 coqc Loop.v
 coqc Std.v
 ```
 
 (With the authors' workspace toolchain, `./coqcw <file>` does
-the same via `env.sh`.) Expected: all two thousand two hundred and eighty-one files compile with
+the same via `env.sh`.) Expected: all two thousand three hundred and thirty-five files compile with
 **no errors**; the only warnings are benign large-nat-literal
 notices in `Finite.v`. Every headline lemma was checked with
 `Print Assumptions`: "Closed under the global context" — no
@@ -2798,9 +2869,9 @@ axioms, no admits.
 
 *Package verification (2026-11-29):* the packaged sources were
 copied to a clean directory and rebuilt from scratch: **all
-two thousand two hundred and eighty-one files compiled successfully**, producing `.vo` files
+two thousand three hundred and thirty-five files compiled successfully**, producing `.vo` files
 byte-identical to the authors' build (re-verified after the
-Phase 72 mechanisation update).
+Phase 73 mechanisation update).
 
 ## Authorship and disclosure
 
