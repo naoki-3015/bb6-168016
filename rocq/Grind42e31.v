@@ -1,0 +1,9 @@
+Require Import Arith Lia.
+
+(* NUM74X factored numeral identities (chunk 126). *)
+Lemma NUM74X680 : 1026216144 = 2 * 513108071 + 2.
+Proof.
+  cbn [Nat.of_num_uint Nat.of_uint Nat.of_uint_acc].
+  try (rewrite !Nat.tail_mul_spec).
+  nia.
+Qed.
