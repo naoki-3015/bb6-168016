@@ -1193,19 +1193,46 @@ j >= 1808013721810 in TOP27 parameters only, where the
 twenty-eighth descent is a new cascade with
 different constants (`ESC_ERA_LAW_73`,
 `ESC_ITER_BIG8_73`).
+That twenty-eighth descent is now mechanised too
+(Phase 74): a 7068-step CASCADE74 at an arbitrary
+carried tail — a long fixed parse again, against
+CASCADE73's 17 — landing on the TOP28 state
+`HB [365382682191; 33216218060; 5775072811;
+970205085; 143429394; 17561407; 3241267; 1809749;
+382963; 217353; 55727; 29546; 2788; 481; 91; 57; 5]
+2511496264362 1 4258174892343`
+(the frame shrinks to eighteen blocks), which closes
+at r28 = 2, 4, 6 and throughout band 28
+(r28 <= 8516349784690, the pair grinding cleanly by
+CLEANG_even at counter 1808013721806) (`Grind42.v` +
+`Grind42a.v` + `Grind42ab.v` + `Grind42c1-c15.v` +
+`Grind42e1-e270.v` + `Grind42g1-g175.v` +
+`Grind42h.v` + `Grind42j.v` + `Grind42l-p.v` +
+`Grind42m1-m46.v` +
+`Grind42rep.v` + `Grind42s.v`). The result:
+TAIL2_END28 is **proved for
+1808013721810 <= j <= 6066188614154**, and for j >= 6066188614155
+the era law / loop iterations are discharged
+modulo the strictly smaller statement
+**TAIL2_END29** — the totality of the one
+pair (2j, 2) at the one fixed TOP28 state,
+j >= 4258174892346 in TOP28 parameters only, where the
+twenty-ninth descent is a new cascade with
+different constants (`ESC_ERA_LAW_74`,
+`ESC_ITER_BIG8_74`).
 **Not yet claimed:** a complete
 mechanised proof — the S/S′ inductions, the dip clause of G′, the
 ESC entries at R ≥ 1278 (the ESC-era law is proved
 through R ≤ 1276 unconditionally, and for every
 even R ≥ 1278 modulo the single statement
-TAIL2_END28 — the totality of one pair (2j, 2)
-at the one fixed TOP27 state
-`HB [314176153701; 157288989893; 5868482479;
-3006963066; 245140838; 31687688; 13880557; 8471662;
-1060669; 174239; 104511; 17481; 12514; 2964; 523; 265;
-14; 5]
-1270499756129 1 1808013721807`, j ≥ 1808013721810 in TOP27
-parameters (j ≥ 2712020582713 in TOP26 parameters) —
+TAIL2_END29 — the totality of one pair (2j, 2)
+at the one fixed TOP28 state
+`HB [365382682191; 33216218060; 5775072811;
+970205085; 143429394; 17561407; 3241267; 1809749;
+382963; 217353; 55727; 29546; 2788; 481; 91; 57;
+5]
+2511496264362 1 4258174892343`, j ≥ 4258174892346 in TOP28
+parameters (j ≥ 6066188614155 in TOP27 parameters) —
 via the tail at the era slice and the descent in
 Grind14.v, which proves the previous core
 TAIL2_BIG for vM ≤ 5365, the END re-descent
