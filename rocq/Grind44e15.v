@@ -1,0 +1,9 @@
+Require Import Arith Lia.
+
+(* NUM76X factored numeral identities (chunk 111). *)
+Lemma NUM76X1149 : 4984960966 = S 4984960965.
+Proof.
+  cbn [Nat.of_num_uint Nat.of_uint Nat.of_uint_acc].
+  try (rewrite !Nat.tail_mul_spec).
+  nia.
+Qed.
