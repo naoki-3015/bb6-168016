@@ -157,7 +157,7 @@ Require Import TM Configs Finite Sections Mirror TokenPass DiagPass
                Grind28n
                Grind28o
                Grind28p Grind29p Grind30p Grind31p Grind32p Grind33p Grind34p
-  Grind35p Grind36p Grind37p Grind38p Grind39p Grind40p Grind41p Grind42p Grind43p Grind44p Grind45p.
+  Grind35p Grind36p Grind37p Grind38p Grind39p Grind40p Grind41p Grind42p Grind43p Grind44p Grind45p Grind46p.
 
 (* ----------------------------------------------------------------- *)
 (* Part 0: run-totality infrastructure.                              *)
@@ -3023,6 +3023,70 @@ Lemma ESC_ITER_BIG8_77_step : TAIL2_END32 ->
 Proof.
   intros Hend M beta HM Hb.
   destruct (ESC_ITER_BIG8_77 Hend M beta HM Hb) as [P' [t [c [Hr [Hs Ht]]]]].
+  unfold loop_step.
+  exists P', (2 * beta + 4), t, c.
+  split; [exact Ht |]. split; [exact Hr |]. split; [exact Hs | lia].
+Qed.
+
+
+(* ============================================================ *)
+(* Part 4am (Phase 78): the same discharge modulo the strictly  *)
+(* smaller core TAIL2_END33 (Grind46p.v).  Phase 78             *)
+(* characterised the thirty-second re-descent of the TOP31      *)
+(* state (rocq/hsim78.py): TOP31's front + GRIND32 + DIPGRIND   *)
+(* (37374026350766, 2(j - 37374026350769)) lands on the DIP32    *)
+(* spine, from which a FIXED 33753-step parse CASCADE78         *)
+(* (arbitrary tail) regrows the stack onto the TOP32 state      *)
+(* HB [10106216237377; 2233776158023; 1436775402621; 241220104986; 57312779671; 31696360192; 3093764430; 428538070; 103525467; 55903909; 14145339; 8464461; 1652227; 1008179; 138633; 87682; 15090; 2233; 1376; 163; 73; 48; 5] 53051626465216 1 77683979725723 *)
+(* ((r32, 2) :: (1, 1) :: (1, 2)^(beta - 1)),                   *)
+(* r32 = 2(j - 37374026350769).  The TOP32 frame GREW by five   *)
+(* blocks against TOP31 (24 blocks against 19).  TOP32 closes   *)
+(* for r32 = 2, 4, 6 outright and for 8 <= r32 <= 155367959451450 *)
+(* by CLEANG_even at counter 37374026350766, so TAIL2_END32 is  *)
+(* proved for 37374026350770 <= j <= 114957906076494 (TOP31      *)
+(* parameters).  For r32 >= 155367959451452 the GRIND33 pair     *)
+(* takes the DIPDESC boundary a thirty-third time and the       *)
+(* walk descends through a THIRTY-THIRD cascade (new            *)
+(* constants again, not a periodic cycle); the residual is      *)
+(* TAIL2_END33: the TOP32 totality at r32 = 2j,                 *)
+(* j >= 77683979725726 (TOP32 parameters).  Via                 *)
+(* TAIL2_END32_of78 + ESC_ERA_LAW_78 the ESC instances at       *)
+(* every even R >= 1278 now rest on TAIL2_END33 alone.          *)
+(* ============================================================ *)
+
+Lemma ESC_ITER_BIG8_78 : TAIL2_END33 ->
+  forall M beta, 616 <= M -> 4 <= beta ->
+  exists P' t c, run t (entry_sec (false :: repeat true (2 * M + 52)) beta) = Some c
+    /\ cfg_sim c (entry_sec P' (2 * beta + 4))
+    /\ 1 <= t.
+Proof.
+  intros Hend M beta HM Hb.
+  destruct (PASS (false :: repeat true (2 * M + 52)) (beta - 2) ltac:(lia))
+    as [c1 [Hr1 Hs1]].
+  rewrite (esc_bridge (2 * M + 52) (beta - 2)) in Hs1.
+  destruct (ESC_ERA_LAW_78 Hend M beta HM ltac:(lia))
+    as [n2 [c2 [pb [a [Hr2 [Hs2 Ha]]]]]].
+  destruct (run_trans_sim _ _ _ _ _ _ Hr1 Hs1 Hr2) as [c2' [Hr HsT]].
+  assert (Hs : cfg_sim c2' (rcsec (false :: repeat true (S a) ++ enc pb)
+                                  (2 * beta + 2) [(1, 2)]))
+    by (eapply cfg_sim_trans; eassumption).
+  assert (Hfin : rcsec (false :: repeat true (S a) ++ enc pb)
+                       (2 * beta + 2) [(1, 2)]
+                 = entry_sec (false :: repeat true (S a) ++ enc pb)
+                             (2 * beta + 4)).
+  { unfold entry_sec.
+    replace (2 * beta + 4 - 2) with (2 * beta + 2) by lia.
+    reflexivity. }
+  rewrite Hfin in Hs.
+  exists (false :: repeat true (S a) ++ enc pb).
+  eexists. exists c2'. split; [exact Hr |]. split; [exact Hs | lia].
+Qed.
+Lemma ESC_ITER_BIG8_78_step : TAIL2_END33 ->
+  forall M beta, 616 <= M -> 4 <= beta ->
+  loop_step (false :: repeat true (2 * M + 52)) beta.
+Proof.
+  intros Hend M beta HM Hb.
+  destruct (ESC_ITER_BIG8_78 Hend M beta HM Hb) as [P' [t [c [Hr [Hs Ht]]]]].
   unfold loop_step.
   exists P', (2 * beta + 4), t, c.
   split; [exact Ht |]. split; [exact Hr |]. split; [exact Hs | lia].
